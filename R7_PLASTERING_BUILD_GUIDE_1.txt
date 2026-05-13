@@ -1,0 +1,726 @@
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SINGLE-PAGE TRADE/SERVICE WEBSITE — COMPLETE BUILD GUIDE
+Based on: Pro Paint UK build (May 2026)
+Template model: Ridgeline Roofing layout clone
+Client: R7 Plastering
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+This file documents everything needed to build the R7 Plastering website
+using Claude Code. The layout, component structure, and CSS patterns are
+identical to the Pro Paint UK build. Only the content, colours, and copy
+have changed for this client.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 1 — WHAT THIS BUILD IS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+A single HTML file website for a UK trade/service company. Everything is
+embedded in one file (CSS + JS inline, no build step, no npm, no framework).
+The only external dependency is Google Fonts.
+
+Output: index.html
+Supporting assets: client photos (jpeg/png) in the same folder
+
+The layout is modelled on the "Ridgeline Roofing" reference site — a clean,
+dark-hero, card-heavy professional services layout.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 2 — DESIGN SYSTEM (USE THIS EXACTLY)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+COLOURS:
+  The R7 Plastering brand uses a deep crimson red as its primary accent colour.
+
+  --red:        #B22222   ← PRIMARY ACCENT (deep crimson red)
+  --red-h:      #951C1C   ← Hover state (slightly darker)
+  --red-tint:   #F9EAEA   ← Very light tint (icon backgrounds)
+  --dark:       #0D1117   ← Near-black for hero, nav, footer, dark sections
+  --dark-red:   #3D1A1A   ← Dark red for photo placeholders
+  --light:      #F4F5F7   ← Light grey for alternating section backgrounds
+  --white:      #FFFFFF
+  --text:       #1A1A1A   ← Dark body text
+  --muted:      #6B7280   ← Secondary/descriptive text
+  --border:     #E5E7EB   ← Card borders
+  --gold:       #F59E0B   ← Star rating colour only
+
+NEVER use: blue, teal, orange, gradients, glassmorphism, glow effects.
+
+TYPOGRAPHY:
+  Headings: Montserrat, weights 600 / 700 / 800
+  Body:     Inter, weights 400 / 500 / 600 / 700
+
+  !! IMPORTANT: Do NOT use Syne. Syne renders visually stretched/expanded.
+     Montserrat was used in the Pro Paint UK build and must be used here. !!
+
+  Google Fonts link to use:
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+  Heading rules:
+    - font-family: 'Montserrat', 'Arial', sans-serif
+    - letter-spacing: -0.02em  (keeps Montserrat tight at large sizes)
+    - H1 hero: clamp(40px, 5vw, 62px), weight 800
+    - H2 sections: clamp(24px, 2.8vw, 36px), weight 700
+    - Card titles: 16–17px, weight 600
+
+  Eyebrow labels (small text above H2):
+    Inter 500, 12px, uppercase, letter-spacing 0.15em, colour = accent (#B22222)
+
+  Body text: Inter 400, 15–16px, line-height 1.7, colour #6B7280
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 3 — PAGE STRUCTURE (SECTION ORDER)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. TOP INFO BAR          — dark background, location left, phone+email right
+  2. STICKY NAV            — white, logo left, links centre, CTA button right
+  3. MOBILE MENU           — fullscreen overlay, triggered by hamburger
+  4. HERO SECTION          — dark bg + photo, 55/45 grid: headline left, form card right
+  5. SERVICES SECTION      — light grey bg, 4-col card grid (8 cards, 2 rows)
+  6. WHY CHOOSE US         — white bg, 55/45 split: feature cards left, photo right
+  7. DARK CTA BANNER       — dark bg, headline + buttons left, photo right
+  8. TESTIMONIALS          — light grey bg, 4-col review cards
+  9. PROJECT GALLERY       — light grey bg, 5-col × 2-row photo grid
+  10. FOOTER               — dark bg, 4-col grid + bottom bar
+  11. WHATSAPP BUTTON      — fixed bottom-right
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 4 — KEY CSS PATTERNS (COPY THESE EXACTLY)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+--- CRITICAL: Prevent mobile horizontal overflow ---
+  html { overflow-x: hidden; }
+  body { overflow-x: hidden; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+--- Container (standard max-width wrapper) ---
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+--- CRITICAL: Hero container padding rule ---
+  The hero inner div has BOTH class="container hero-in" so it gets 24px side
+  padding from .container. In responsive overrides, NEVER use padding shorthand
+  (e.g. padding: 48px 0 44px) because the 0 middle value zeroes out the side
+  padding and content runs edge-to-edge on mobile.
+
+  ALWAYS use:
+    padding-top: Xpx;
+    padding-bottom: Xpx;
+  Never touch padding-left or padding-right on .hero-in.
+
+--- CRITICAL: Hero as flex container needs width: 100% on child ---
+  .hero { display: flex; align-items: center; width: 100%; }
+  .hero-in { ... width: 100%; }
+
+  Without width: 100% on .hero-in, the flex child shrinks to content width on
+  mobile, causing content to be narrower than the viewport.
+
+--- Hero background overlay (directional gradient for depth) ---
+  Use two stacked gradients over the photo:
+    background-image:
+      linear-gradient(to right, rgba(13,17,23,0.88) 0%, rgba(13,17,23,0.60) 55%, rgba(13,17,23,0.45) 100%),
+      linear-gradient(to bottom, rgba(13,17,23,0.15) 0%, rgba(13,17,23,0.55) 100%),
+      url('photo.jpeg');
+  This makes the text side dark (legible) while the photo breathes on the right.
+  Adjust opacity values for different photos.
+
+--- Mobile hero content: target with parent class ---
+  Wrap hero text content in <div class="hero-left"> and target mobile styles
+  using .hero-left .childClass selectors. This prevents desktop styles bleeding
+  into mobile. Example:
+    .hero-left .hero-btns { display: flex; flex-direction: column; width: 100%; }
+    .hero-left .hero-btns .btn { display: flex; width: 100%; box-sizing: border-box; }
+
+--- Service card hover (red top border reveal) ---
+  .scard { border-top: 3px solid transparent; transition: transform .25s, box-shadow .25s, border-top-color .25s; }
+  .scard:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,.09); border-top-color: var(--red); }
+
+--- Form fields: white with border (matches reference) ---
+  .ff {
+    display: block; width: 100%;
+    background: #fff;
+    border: 1.5px solid #E5E7EB;
+    border-radius: 8px;
+    padding: 13px 16px;
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+    margin-bottom: 13px;
+  }
+  .ff:focus { border-color: #B22222; box-shadow: 0 0 0 3px rgba(178,34,34,.12); }
+
+--- Dropdown chevron (inline, no external icon) ---
+  select.ff {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+  }
+
+--- Scroll reveal animation ---
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .5s ease, transform .5s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  JS: IntersectionObserver triggers .visible class on scroll enter
+
+--- Sticky nav shadow on scroll ---
+  .nav { transition: box-shadow .3s, border-color .3s; border-bottom: 1px solid #E5E7EB; }
+  .nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,.09); border-bottom-color: transparent; }
+  JS: window.addEventListener('scroll', ...) toggles .scrolled class
+
+--- WhatsApp floating button ---
+  .wa { position: fixed; bottom: 24px; right: 24px; z-index: 999; width: 56px; height: 56px;
+    background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,.4); transition: transform .2s, box-shadow .2s; }
+  Link: href="https://wa.me/44[NUMBER]"
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 5 — RESPONSIVE BREAKPOINTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+@media (max-width: 1199px)  — Tablet
+  - Hero grid: 1 column (stacks text above form)
+  - Desktop form card: hidden, mobile form card: shown
+  - Why section: 1 column
+  - Dark banner: 1 column, right art panel hidden
+  - Services grid: 2 columns
+  - Testimonials grid: 2 columns
+  - Gallery grid: 3 columns
+  - Footer grid: 2 × 2
+
+@media (max-width: 767px)  — Mobile
+  - All hero content explicitly targeted via .hero-left .child selectors
+  - Trust badges: 2×2 grid
+  - Hero buttons: full-width column
+  - Services and testimonials: 1 column
+  - Gallery: 2 columns
+  - Footer: 1 column
+  - Top bar: hide email address to save space
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 6 — MOBILE FORM (SEPARATE FROM DESKTOP FORM)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+The hero has TWO form cards in the HTML:
+
+  1. <div class="hero-mob-form hcard"> — shown on tablet/mobile (≤1199px)
+     Sits below the hero text in the single-column stack.
+     Can be a shorter version (3 fields: name, phone, service).
+
+  2. <div class="hcard"> — shown on desktop only (>1199px)
+     The right column of the 55/45 hero grid. Full form with all fields.
+
+CSS logic:
+  .hero-mob-form { display: none; }          ← hidden on desktop
+  @media (max-width: 1199px) {
+    .hcard { display: none; }                ← hide desktop card
+    .hero-mob-form { display: block; }       ← show mobile card
+  }
+
+Both forms share the same .hcard, .ff, .fcheck CSS classes.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 7 — PHOTOS / IMAGES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Place all photos in the same folder as index.html.
+Reference them by filename only (e.g. src="photo1.jpeg").
+
+Photo slots in the layout:
+  - Hero background: a good quality job photo — a freshly skimmed room, smooth
+    plastered walls, or a plastering job in progress works well. Choose a photo
+    with a clear focal point. Front-facing shots are preferred over angled ones.
+  - Why Choose Us right panel: a close-up craftsmanship photo (smooth plaster
+    finish, fine render detail, cornice work), aspect-ratio 4/5
+  - Dark CTA banner right panel: a second job photo showing a finished room
+    or rendered exterior — different from the Why Us photo
+  - Gallery row 1: 5 photos (replace placeholder divs with <img> tags)
+  - Gallery row 2: 5 more photos (or leave as placeholder divs)
+
+Hero background tip: choose a photo with a clear horizon and no strong diagonal
+lines — these create optical illusions under the dark overlay.
+For plastering, a clean room skim or smooth wall close-up usually works best.
+
+Hero overlay values to adjust for different photos:
+  - Bright/light photo → increase opacity (e.g. 0.88 / 0.75 / 0.65)
+  - Dark/moody photo → decrease opacity (e.g. 0.75 / 0.45 / 0.35)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 8 — KNOWN ISSUES FROM PRO PAINT BUILD (AVOID FROM THE START)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+These fixes were made during the Pro Paint UK build. Apply all of them from
+the start — do not wait to be corrected.
+
+1. FONT: Use Montserrat, not Syne.
+   Syne is a wide/expanded display font — visually stretched at large sizes.
+   Montserrat + letter-spacing: -0.02em is the correct choice.
+
+2. HERO OVERLAY: Use directional gradient, not flat rgba.
+   Two stacked gradients: left-to-right (text side darker) + top-to-bottom.
+   This gives a cinematic look and keeps text legible without blocking the photo.
+
+3. FORM FIELDS: White background + 1.5px border, not grey fill.
+   Grey field backgrounds look cheap. White + border + accent focus state
+   matches the Ridgeline reference.
+
+4. FORM CARD: padding 40px, strong box-shadow, tall fields and button.
+   box-shadow: 0 32px 80px rgba(0,0,0,.45)
+   Field padding: 13px 16px. Submit button padding: 15px vertical.
+
+5. DROPDOWN: Add inline SVG chevron to all <select> fields.
+   Removes the default OS-style arrow across all browsers. See CSS pattern
+   in Section 4.
+
+6. HERO TEXT: Wrap in <div class="hero-left">.
+   Target mobile styles via .hero-left .child selectors.
+   Prevents desktop styles conflicting with mobile overrides.
+
+7. HERO CONTAINER: width: 100% on both .hero and .hero-in.
+   Without this, flex child shrinks narrower than viewport on mobile.
+
+8. HERO PADDING: Never use padding shorthand on .hero-in in media queries.
+   .hero-in inherits 24px side padding from .container.
+   Shorthand like padding: 48px 0 would zero that out on mobile.
+   Always use padding-top and padding-bottom only.
+
+9. MOBILE FORM: Build a separate mobile form card from the start.
+   .hero-mob-form inside the hero, shown only at ≤1199px.
+   Desktop .hcard hidden at ≤1199px.
+
+10. HERO IMAGE: Front-facing, flat-horizon photos only.
+    Angled photos create optical illusions under the dark overlay.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 9 — R7 PLASTERING — CLIENT VALUES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Company name:    R7 Plastering
+Phone:           [TO BE CONFIRMED]
+WhatsApp:        wa.me/44[NUMBER]
+Email:           (not confirmed — use contact form only or update when known)
+Website:         [TO BE CONFIRMED]
+Location:        [Area — TO BE CONFIRMED]
+Instagram:       [TO BE CONFIRMED]
+Accent colour:   #B22222 (deep crimson red)
+Hover:           #951C1C
+Tint:            #F9EAEA
+Dark accent:     #3D1A1A
+Hero photo:      Client to supply — freshly plastered room or plastering in progress
+CTA photo:       Client to supply — second job photo, different from hero
+Why Us photo:    Client to supply — close-up of smooth finish or render detail
+Gallery photos:  Client to supply — 10 job photos ideally
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 10 — COMPLETE BUILD PROMPT (PASTE INTO CLAUDE CODE)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+────────────────────────────────────────────────────────────────────────────
+
+Build a complete single-page website for R7 Plastering — a professional
+plastering company covering all aspects of plastering and rendering for
+residential and commercial clients across [area].
+Services include skimming and re-skimming, full room plaster, external
+rendering, dot and dab dry-lining, pebble dash, coving and cornice work,
+patch repairs, and artex removal.
+
+Base the layout, component structure, and design system EXACTLY on the
+Ridgeline Roofing site reference. Mirror every layout decision — spacing,
+typography hierarchy, section order, card styles, nav structure — but adapted
+for a plastering company.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━
+COLOUR PALETTE
+━━━━━━━━━━━━━━━━━━━━━━━━━
+Build the entire palette around a deep crimson red:
+
+- Primary accent: #B22222 — used for CTA buttons, active nav links, heading
+  highlights, icon backgrounds, eyebrow label text
+- Accent hover: #951C1C
+- Accent tint: #F9EAEA — very light red tint for icon container backgrounds
+- Dark background: #0D1117 — nav, hero overlay, dark sections, footer
+- Light section background: #F4F5F7 — services, testimonials sections
+- White: #FFFFFF — card backgrounds, body text on dark
+- Dark body text: #1A1A1A
+- Muted text: #6B7280
+- Dark accent (photo placeholders): #3D1A1A
+- Border: #E5E7EB
+- Gold (stars only): #F59E0B
+- NEVER use blue, green, teal, orange, purple, or any gradient
+
+━━━━━━━━━━━━━━━━━━━━━━━━━
+TYPOGRAPHY
+━━━━━━━━━━━━━━━━━━━━━━━━━
+Load from Google Fonts:
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+- Headings: "Montserrat" weight 700 and 800
+  (DO NOT use Syne — it renders stretched and unreadable at large sizes)
+- Body: "Inter" weight 400, 500, 600, 700
+- All heading elements: font-family 'Montserrat','Arial',sans-serif; letter-spacing: -0.02em
+- Section eyebrow labels: Inter 500, uppercase, 12px, letter-spacing 0.15em, colour #B22222
+- H2 section headings: Montserrat 700, clamp(24px, 2.8vw, 36px). Style: black first
+  word(s), accent-coloured final word using <span class="g">
+- H1 hero headline: Montserrat 800, clamp(40px, 5vw, 62px), line-height 1.08
+- Body text: Inter 400, 15–16px, line-height 1.7, colour #6B7280 on light backgrounds
+
+━━━━━━━━━━━━━━━━━━━━━━━━━
+TOP INFO BAR
+━━━━━━━━━━━━━━━━━━━━━━━━━
+Thin bar above the nav:
+- Background: #0D1117
+- Left: location icon (inline SVG) + "[Area — to be confirmed]"
+- Right: phone icon + [NUMBER]  |  globe icon + [WEBSITE]
+- Text: white, Inter 13px
+- Full width
+- On mobile (≤767px): hide the website URL, show phone only
+
+━━━━━━━━━━━━━━━━━━━━━━━━━
+NAV
+━━━━━━━━━━━━━━━━━━━━━━━━━
+- White background, full width, sticky (position: sticky; top: 0; z-index: 100)
+- Box-shadow appears on scroll (JS adds .scrolled class, CSS applies shadow)
+- Left: Logo — small inline SVG trowel/wall icon in red + "R7 PLASTERING"
+  in Montserrat 800, dark text
+- Centre: nav links — Home, Services, About Us, Why Us, Contact
+  Inter 500, dark text, red accent underline on hover (CSS ::after pseudo-element)
+- Right: phone number + phone icon in dark text, then "Get a Free Quote →" button
+  Button: solid #B22222, white text, border-radius 6px, Inter 600
+- Mobile: hamburger button top-right (pure vanilla JS, no jQuery)
+  Mobile menu: fullscreen dark overlay, large white nav links centred
+
+━━━━━━━━━━━━━━━━━━━━━━━━━
+HERO SECTION
+━━━━━━━━━━━━━━━━━━━━━━━━━
+BACKGROUND:
+- Full viewport height (min-height: 100vh)
+- Real photo as background-image with TWO stacked CSS gradient overlays:
+    background-image:
+      linear-gradient(to right, rgba(13,17,23,0.88) 0%, rgba(13,17,23,0.60) 55%, rgba(13,17,23,0.45) 100%),
+      linear-gradient(to bottom, rgba(13,17,23,0.15) 0%, rgba(13,17,23,0.55) 100%),
+      url('hero.jpeg');
+  Adjust opacity values to suit the photo used.
+- background-size: cover; background-position: center center
+- Use a front-facing, flat-horizon photo for the hero — a freshly plastered
+  room or a plasterer at work looking straight on works best.
+  Avoid angled shots — diagonal lines create optical illusions under the overlay.
+
+LAYOUT: CSS Grid, grid-template-columns: 55fr 45fr, gap: 60px, align-items: center
+Both .hero and .hero-in MUST have width: 100%.
+
+LEFT SIDE (55%):
+  Wrap all content in <div class="hero-left">
+  - Badge pill: dark semi-transparent background, red dot, white text:
+    "Serving [Area] & Surrounding Areas"
+    Style: rounded pill, border: 1px solid rgba(255,255,255,.12), padding 8px 16px
+  - H1 headline, Montserrat 800, white:
+    Line 1: "Smooth Walls." (white)
+    Line 2: <span class="lg" style="color:#B22222">Flawless Finish.</span>
+  - Subtext: Inter 400, 17px, colour #CBD5E1, max-width 500px:
+    "R7 Plastering are trusted plastering specialists covering all aspects of
+    the trade across [area]. From full room skims to external rendering and
+    patch repairs — a quality finish on every job."
+  - 4 trust badges in a row (flex, gap 20px):
+    ✓ Fully Insured  ✓ Locally Based  ✓ Free Quotes  ✓ All Aspects Covered
+    Inter 13px, white, small red checkmark SVG icon left of each
+  - Two buttons (flex row, gap 12px):
+    "Get a Free Quote →" — solid #B22222, white text, border-radius 6px, Inter 600
+    "[NUMBER]" — ghost: transparent bg, 1.5px white border, white text
+
+RIGHT SIDE (45%):
+  Desktop form card (class="hcard") — white, border-radius 14px,
+  box-shadow: 0 32px 80px rgba(0,0,0,.45), padding: 40px
+  - Title: "Get Your Free Quote" — Montserrat 700, 22px, #1A1A1A
+  - Subline: Inter 400, 14px, #6B7280: "No obligation. We'll call you back within 24 hours."
+  - Fields (class="ff"): white background, 1.5px border #E5E7EB, border-radius 8px,
+    padding 13px 16px, Inter 15px, focus: #B22222 border + rgba(178,34,34,.12) glow
+    • Your name
+    • Phone number
+    • Postcode
+    • Service required (<select> with inline SVG chevron):
+      Options: Skimming & Re-Skimming, Full Room Plaster, External Rendering,
+      Dot & Dab Dry-Lining, Pebble Dash, Coving & Cornice, Patch Repairs,
+      Artex Removal
+  - Checkbox: "By ticking this box you accept our Privacy Policy*"
+    Inter 13px, #6B7280
+  - Submit: full-width, solid #B22222, white text, "Get Free Quote",
+    Inter 600, padding 15px, border-radius 8px
+
+MOBILE FORM (shown only on ≤1199px):
+  Add <div class="hero-mob-form hcard"> directly after the .hero-left div.
+  3 fields only: Your name, Phone number, Service required.
+  CSS: .hero-mob-form { display: none; }
+  @media (max-width: 1199px): .hcard { display: none; } .hero-mob-form { display: block; }
+
+━━━━━━━━━━━━━━━━━━━━━━━━━
+SERVICES SECTION
+━━━━━━━━━━━━━━━━━━━━━━━━━
+- Background: #F4F5F7
+- Eyebrow: "OUR SERVICES"
+- H2: "Complete Plastering <span class='g'>Solutions</span>"
+- Subheading: "From smooth interior skims to external render and decorative
+  coving — we cover every aspect of plastering and dry-lining."
+- 4-column grid of cards (2 on tablet, 1 on mobile), 2 rows = 8 cards total
+- Each card: white bg, 1px border #E5E7EB, border-top: 3px solid transparent,
+  border-radius 10px, padding 26px
+  Hover: translateY(-3px), deeper shadow, border-top-color: #B22222
+  Top: icon box (44×44px, #F9EAEA bg, rounded 8px, red inline SVG line icon)
+  Title: Montserrat 600, 16px, #1A1A1A
+  Description: Inter 400, 14px, #6B7280, line-height 1.6
+
+Services (8 cards, 2 rows of 4):
+Row 1:
+  1. Skimming & Re-Skimming
+     Icon: trowel/wall SVG
+     A smooth, flat skim coat applied over existing plaster or plasterboard —
+     ideal for refreshing tired walls and ceilings to a perfect finish.
+
+  2. Full Room Plaster
+     Icon: room/wall panel SVG
+     Complete strip-back and re-plaster for rooms in need of a fresh start.
+     Walls and ceilings brought back to a clean, smooth, paintable surface.
+
+  3. External Rendering
+     Icon: house/exterior wall SVG
+     Monocouche, sand and cement, and silicone render systems applied to
+     external walls — weatherproof, durable, and cleanly finished.
+
+  4. Dot & Dab Dry-Lining
+     Icon: plasterboard/panel SVG
+     Plasterboard fixed to masonry walls using adhesive dabs — a fast, clean
+     method that provides a smooth surface ready for skim or direct decoration.
+
+Row 2:
+  5. Pebble Dash & Roughcast
+     Icon: textured wall SVG
+     Traditional pebble dash and roughcast applied to external walls for a
+     textured, weatherproof finish that stands the test of time.
+
+  6. Coving & Cornice
+     Icon: decorative moulding SVG
+     Coving fitted or replaced to give rooms a clean, finished look. Decorative
+     cornice and period mouldings also available for character properties.
+
+  7. Patch Repairs
+     Icon: repair/patch SVG
+     Localised plaster repairs to damaged, damp-affected, or crumbling walls
+     and ceilings — blended seamlessly into the surrounding surface.
+
+  8. Artex Removal & Skim
+     Icon: ceiling/scraper SVG
+     Artex ceilings removed or encapsulated and skimmed flat — turning dated
+     textured ceilings into a clean, modern, smooth finish.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━
+WHY CHOOSE US SECTION
+━━━━━━━━━━━━━━━━━━━━━━━━━
+- Background: #FFFFFF
+- Layout: CSS Grid, grid-template-columns: 55fr 45fr, gap: 60px, align-items: start
+
+LEFT COLUMN:
+  - Eyebrow: "WHY CHOOSE US"
+  - H2: "The R7 <span class='g'>Difference</span>"
+  - Subtext (Inter 400, 15px, #6B7280):
+    "We don't just plaster walls — we take pride in every coat, every finish,
+    and every handover. Here's what sets us apart."
+  - 3 stacked feature cards (flex row, white bg, 1px border #E5E7EB,
+    border-radius 10px, padding 20px 22px, gap 14px):
+    Each: icon box (40×40px, #F9EAEA bg, red SVG icon) + right: title + description
+
+    Card 1: A Finish That Speaks for Itself
+    Icon: trowel/sparkle SVG
+    "Every surface is prepared properly and finished to a standard we're proud
+    to put our name on. No shortcuts, no rough edges."
+
+    Card 2: Fully Insured & Experienced
+    Icon: shield SVG
+    "R7 Plastering carries full public liability insurance. We bring years
+    of hands-on trade experience to every project."
+
+    Card 3: Tidy, Reliable & On Time
+    Icon: clock/checkmark SVG
+    "We respect your home. Our team turns up when agreed, keeps the site clean,
+    and doesn't leave until the job is right."
+
+RIGHT COLUMN:
+  - Real photo: <img class="why-img"> with object-fit: cover, border-radius 12px,
+    aspect-ratio 4/5, width 100%
+  - Placeholder if no photo: dark panel #3D1A1A, border-radius 12px,
+    centred muted text: "[Add a project photo here]" Inter 13px rgba(255,255,255,.3)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━
+DARK CTA BANNER
+━━━━━━━━━━━━━━━━━━━━━━━━━
+- Full width, background: #0D1117, padding 80px 0
+- Layout: CSS Grid, grid-template-columns: 55fr 45fr, align-items: center
+
+LEFT COLUMN:
+  - Eyebrow: "GET IN TOUCH" (colour #B22222)
+  - H2: "Need a Quote? <span class='g'>We're Ready.</span>"
+    Montserrat 800, white, clamp(30px, 4vw, 48px)
+  - Body: Inter 400, 17px, #CBD5E1:
+    "Whether it's a full re-plaster or a single patch repair —
+    call us today for a free, no-obligation quote. We respond within 24 hours."
+  - Two buttons (flex row, gap 12px):
+    "[NUMBER]" — solid #B22222, white text, Inter 600, phone icon left
+    "Send a Message →" — transparent, 1.5px white border, white text
+
+RIGHT COLUMN:
+  - Real photo: <img> in a rounded container (border-radius 12px),
+    opacity: 0.72, width 100%, object-fit: cover, aspect-ratio 4/3
+  - Placeholder: dark panel #3D1A1A, border-radius 12px
+  - On tablet/mobile (≤1199px): right column hidden (display:none)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━
+TESTIMONIALS SECTION
+━━━━━━━━━━━━━━━━━━━━━━━━━
+- Background: #F4F5F7
+- Eyebrow: "CLIENT TESTIMONIALS"
+- H2: "What Our <span class='g'>Customers Say</span>"
+- Rating bar (flex, justify-content: space-between, align-items: center):
+  Left: "Excellent ★★★★★ 5.0 | 50+ Reviews" — stars #F59E0B, Inter 500 15px
+  Right: "Leave a Review →" — transparent button, #B22222 border, #B22222 text
+- 4-column card row (2 on tablet, 1 on mobile), gap 20px:
+  Each card: white bg, 1px border #E5E7EB, border-radius 10px, padding 20px
+  - Top row: coloured avatar circle (40px, initials, Inter 600 14px),
+    time label (Inter 13px, #6B7280), red checkmark badge top-right (inline SVG)
+  - Row: 5 gold stars (★★★★★, #F59E0B, 14px)
+  - Review title: Montserrat 600, 14px, #1A1A1A
+  - Review body: Inter 400, 13px, #6B7280, line-height 1.5
+
+  Review 1: "Walls Look Brand New"
+  Avatar: TM (teal bg)
+  "Had the whole downstairs re-skimmed by R7. The finish is absolutely
+  flawless — smooth as glass and ready to paint. Brilliant job from start
+  to finish, would recommend without hesitation."
+  — Tom M., [Location]
+
+  Review 2: "External Render — Transformed the House"
+  Avatar: SR (purple bg)
+  "R7 rendered the front of our house and it looks completely different.
+  Clean lines, neat finish around the windows, and tidied up perfectly.
+  Really pleased with the result."
+  — Sarah R., [Location]
+
+  Review 3: "Ceiling Skim — No Fuss, Great Result"
+  Avatar: JK (orange bg)
+  "Had artex ceilings skimmed flat throughout the house. Turned up on time,
+  got on with the work, and left the place clean. Exactly what you want
+  from a tradesperson."
+  — Jamie K., [Location]
+
+  Review 4: "Patch Repairs — Perfectly Matched"
+  Avatar: CL (blue-grey bg)
+  "R7 repaired some damp-damaged plaster in our hallway. You genuinely
+  cannot tell where the repair is — it blends in perfectly. Great
+  communication throughout too."
+  — Claire L., [Location]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━
+PROJECT GALLERY
+━━━━━━━━━━━━━━━━━━━━━━━━━
+- Background: #F4F5F7, border-top 1px #E5E7EB
+- Eyebrow: "OUR WORK"
+- H2: "Recent <span class='g'>Projects</span>"
+- 5-column × 2-row grid (3 cols on tablet, 2 on mobile), gap 12px
+- Each cell: border-radius 8px, aspect-ratio 4/3, overflow: hidden
+- Use <img> with object-fit: cover where photos are available
+- Placeholder cells: background #3D1A1A, display flex, align/justify center,
+  Inter 12px rgba(255,255,255,.3) label centred
+- Code comment inside each placeholder:
+  <!-- Replace with <img src="photo.jpeg" alt="..."> when client provides photo -->
+
+  Row 1 labels: "Skim Finish", "External Render", "Ceiling Skim", "Coving", "Dry-Lining"
+  Row 2 labels: "Patch Repair", "Pebble Dash", "Re-Plaster", "Artex Removal", "Render Detail"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━
+FOOTER
+━━━━━━━━━━━━━━━━━━━━━━━━━
+- Background: #0D1117, padding 56px 0 0
+- 4-column grid (2×2 on tablet, 1 on mobile), gap 40px:
+
+  COL 1 (2fr): Logo (same as nav — icon + "R7 PLASTERING" Montserrat 800 white)
+    Tagline below: Inter 14px, rgba(255,255,255,.5):
+    "Professional plastering and rendering specialists covering all aspects
+    of the trade across [area] and surrounding areas."
+
+  COL 2 — "SERVICES" heading (Inter 600, white, 12px uppercase letter-spaced):
+    Skimming & Re-Skimming
+    Full Room Plaster
+    External Rendering
+    Dot & Dab Dry-Lining
+    Pebble Dash
+    Coving & Cornice
+    Patch Repairs
+    Artex Removal
+
+  COL 3 — "QUICK LINKS":
+    Home, Services, About Us, Why Us, Contact
+
+  COL 4 — "CONTACT":
+    📞 [NUMBER]
+    🌐 [WEBSITE]
+    📍 [Area] & Surrounding Areas
+    Instagram: [HANDLE]
+
+- Bottom bar: border-top 1px solid #B22222, padding 20px 0:
+  Left: "© 2025 R7 Plastering. All rights reserved." Inter 13px #6B7280
+  Right: "Website by [Studio Name]" Inter 13px #6B7280
+
+━━━━━━━━━━━━━━━━━━━━━━━━━
+TECHNICAL REQUIREMENTS
+━━━━━━━━━━━━━━━━━━━━━━━━━
+- Single HTML file, all CSS and JS embedded — no npm, no frameworks, no CDN
+  other than Google Fonts
+- All icons: inline SVG only — no Font Awesome, no icon CDN
+- Fully responsive: mobile-first. Breakpoints at 1199px and 767px
+- Hamburger nav on mobile — pure vanilla JS, no jQuery
+- Smooth scroll on all anchor links (html { scroll-behavior: smooth; })
+- Sticky nav with scroll-triggered box-shadow (JS + .scrolled class)
+- IntersectionObserver scroll animations on section headings and card rows:
+  opacity 0→1, translateY 20px→0, 0.5s ease. Class .reveal + .visible.
+- HTML5 form validation only, no backend
+- WhatsApp button: fixed bottom-right, #25D366 circle, SVG icon,
+  href="https://wa.me/44[NUMBER]"
+
+CRITICAL CSS RULES (do not skip):
+  - html { overflow-x: hidden; } body { overflow-x: hidden; }
+  - .hero and .hero-in both need width: 100%
+  - .hero-in responsive overrides: ONLY use padding-top / padding-bottom,
+    never padding shorthand (would zero out the left/right container padding)
+  - Wrap hero text in <div class="hero-left"> and target mobile via
+    .hero-left .child selectors to prevent desktop conflicts
+
+━━━━━━━━━━━━━━━━━━━━━━━━━
+STRICTLY AVOID
+━━━━━━━━━━━━━━━━━━━━━━━━━
+- Syne font — use Montserrat instead
+- Any colour outside the defined palette
+- Blue, green, teal, purple, orange anywhere in the design
+- Gradients in UI elements (overlay gradients on photos are fine)
+- Glassmorphism, blob shapes, glow effects
+- Hollow corporate language: "passionate", "dedicated", "journey", "solutions provider"
+- Excessive border-radius — 8–12px max on cards
+- Any font other than Montserrat and Inter
+- Sections not in the defined structure
+- Bullet point spam in body copy
+- Anything that looks like a template or WordPress theme
+- padding shorthand on .hero-in in responsive overrides
+
+────────────────────────────────────────────────────────────────────────────
+END OF BUILD PROMPT
+────────────────────────────────────────────────────────────────────────────
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+END OF BUILD GUIDE — R7 PLASTERING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
